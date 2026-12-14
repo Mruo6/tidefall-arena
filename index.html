@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#112731"><meta name="description" content="潮汐禁区，一场发生在灯塔岛上的第一人称生存赛。迎战 11 名 AI，留在安全区，生存到最后。"><title>潮汐禁区 · TIDEFALL</title><link rel="stylesheet" href="style.css"></head>
+<body data-state="menu">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="crest" viewBox="0 0 60 52"><path fill="currentColor" d="M0 4h60l-5 9H5zm9 15h16l5 9 5-9h16L30 51zm12 6 9 15 9-15-9 9z" fill-rule="evenodd"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="cog" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 18h12m4 0h2M3 12h1m5 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 4-8 12Q4 14 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 1 1 16 0z"/></symbol>
+<symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6M11 12h2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M21 11A9 9 0 1 0 19 18M15 11h6V5"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M12 18V3m-7 7 7-7 7 7M4 21h16"/></symbol>
+<symbol id="fire" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M15 0 3 14h7l-1 10 12-15h-8z"/></symbol>
+</defs></svg>
+<canvas id="screen"></canvas>
+<div id="lobby"><div class="wash"></div><img src="hero.svg" alt="" id="hero" draggable="false"><div class="shade"></div>
+<header><svg><use href="#crest"/></svg> TIDEFALL</header>
+<main><div class="kicker"><i></i> BATTLE ROYALE <i></i></div><h1>潮汐禁区</h1>
+<div id="spec"><span><svg><use href="#aim"/></svg>单人生存</span><span><svg><use href="#person"/></svg>12 人战局</span><span><svg><use href="#pin"/></svg>灯塔岛</span></div>
+<div class="actions"><button class="primary" id="start" disabled><b>▶</b><span>场景加载中</span></button><button id="help"><svg><use href="#book"/></svg>操作指南</button></div></main>
+<footer><span class="status"></span> <span id="ready">连接战场中</span><div></div><span>V 1.0</span></footer>
+</div>
+<div id="tools"><button id="audio" aria-label="切换音效" title="音效"><svg><use href="#sound"/></svg></button><button id="settings" aria-label="设置" title="设置"><svg><use href="#cog"/></svg></button><button id="fullbtn" title="全屏" aria-label="切换全屏"><svg><use href="#full"/></svg></button></div>
+<section id="hud">
+<div id="hurt"></div><div id="outside"></div>
+<div id="score">存活 <strong id="count">12</strong><i></i>淘汰 <strong id="kills">0</strong></div>
+<div id="compass"><canvas id="bearing" width="720" height="90"></canvas></div>
+<div id="radar"><canvas id="map" width="320" height="320"></canvas><div id="zone"></div></div>
+<button id="pause" aria-label="暂停">Ⅱ</button>
+<div id="reticle"><i></i></div><div id="marker">×</div><div id="incoming">⌃</div>
+<div id="notice"></div><div id="event"></div><div id="tips"></div>
+<div id="vitals"><span>✚</span> <strong id="hp">100</strong><div class="bar"><div id="life"></div></div></div>
+<div id="weapon"><span>ARC &nbsp; / &nbsp; 脉冲</span><div><strong id="ammo">30</strong> / ∞</div></div>
+<div id="touch"><div id="stick"><i></i></div><button id="zoom" aria-label="瞄准"><svg><use href="#aim"/></svg></button><button id="firebtn" aria-label="开火"><svg><use href="#fire"/></svg></button><button id="jumpbtn" aria-label="跳跃"><svg><use href="#jump"/></svg></button><button id="reloadbtn" aria-label="换弹"><svg><use href="#refresh"/></svg></button></div>
+</section>
+<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"><div class="kicker" id="tag"></div><h2 id="heading"></h2><div id="content"></div><div id="options"></div></article></div>
+<noscript>请打开 JavaScript 后游玩。</noscript>
+<script src="three.min.js"></script><script src="world.js"></script><script src="models.js"></script><script src="game.js"></script></body></html>
